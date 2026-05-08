@@ -1,0 +1,137 @@
+package CMS;
+import java.util.ArrayList;
+		import java.util.Scanner;
+
+		class Contact {
+		    String name;
+		    String phone;
+		    String email;
+
+		    Contact(String name, String phone, String email) {
+		        this.name = name;
+		        this.phone = phone;
+		        this.email = email;
+		    }
+		
+
+		
+
+		    public static void main(String[] args) {
+
+		        ArrayList<Contact> contacts = new ArrayList<>();
+		        Scanner sc = new Scanner(System.in);
+
+		        int choice;
+
+		        do {
+		            System.out.println("\n===== Contact Management System =====");
+		            System.out.println("1. Add Contact");
+		            System.out.println("2. View Contacts");
+		            System.out.println("3. Update Contact");
+		            System.out.println("4. Delete Contact");
+		            System.out.println("5. Exit");
+		            System.out.print("Enter your choice: ");
+
+		            choice = sc.nextInt();
+		            sc.nextLine();
+
+		            switch (choice) {
+
+		                case 1:
+		                    // Add Contact
+		                    System.out.print("Enter Name: ");
+		                    String name = sc.nextLine();
+
+		                    System.out.print("Enter Phone Number: ");
+		                    String phone = sc.nextLine();
+
+		                    System.out.print("Enter Email: ");
+		                    String email = sc.nextLine();
+
+		                    contacts.add(new Contact(name, phone, email));
+
+		                    System.out.println("Contact Added Successfully!");
+		                    break;
+
+		                case 2:
+		                    // View Contacts
+		                    if (contacts.isEmpty()) {
+		                        System.out.println("No contacts found.");
+		                    } else {
+		                        System.out.println("\n--- Contact List ---");
+
+		                        for (int i = 0; i < contacts.size(); i++) {
+		                            Contact c = contacts.get(i);
+
+		                            System.out.println("Contact " + (i + 1));
+		                            System.out.println("Name : " + c.name);
+		                            System.out.println("Phone: " + c.phone);
+		                            System.out.println("Email: " + c.email);
+		                            System.out.println();
+		                        }
+		                    }
+		                    break;
+
+		                case 3:
+		                    // Update Contact
+		                    if (contacts.isEmpty()) {
+		                        System.out.println("No contacts to update.");
+		                    } else {
+
+		                        System.out.print("Enter contact number to update: ");
+		                        int updateIndex = sc.nextInt();
+		                        sc.nextLine();
+
+		                        if (updateIndex > 0 && updateIndex <= contacts.size()) {
+
+		                            Contact c = contacts.get(updateIndex - 1);
+
+		                            System.out.print("Enter New Name: ");
+		                            c.name = sc.nextLine();
+
+		                            System.out.print("Enter New Phone: ");
+		                            c.phone = sc.nextLine();
+
+		                            System.out.print("Enter New Email: ");
+		                            c.email = sc.nextLine();
+
+		                            System.out.println("Contact Updated Successfully!");
+		                        } else {
+		                            System.out.println("Invalid Contact Number.");
+		                        }
+		                    }
+		                    break;
+
+		                case 4:
+		                    // Delete Contact
+		                    if (contacts.isEmpty()) {
+		                        System.out.println("No contacts to delete.");
+		                    } else {
+
+		                        System.out.print("Enter contact number to delete: ");
+		                        int deleteIndex = sc.nextInt();
+
+		                        if (deleteIndex > 0 && deleteIndex <= contacts.size()) {
+
+		                            contacts.remove(deleteIndex - 1);
+		                            System.out.println("Contact Deleted Successfully!");
+		                        } else {
+		                            System.out.println("Invalid Contact Number.");
+		                        }
+		                    }
+		                    break;
+
+		                case 5:
+		                    System.out.println("Exiting Program...");
+		                    break;
+
+		                default:
+		                    System.out.println("Invalid Choice.");
+		            }
+
+		        } while (choice != 5);
+
+		        sc.close();
+		    }
+		    }
+		
